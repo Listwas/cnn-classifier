@@ -1,49 +1,33 @@
-# Brain Tumor Classification with CNNs (Keras)
+# Brain Tumor Classification with Keras
 
-This project implements convolutional neural networks (CNNs) for binary brain tumor classification using Keras with a TensorFlow backend.  
-The goal is to compare different CNN architectures and evaluate their performance on an imbalanced medical image dataset.
+A coursework experiment comparing three convolutional networks on binary brain tumor image classification. It tracks recall alongside accuracy because the dataset is imbalanced.
 
----
+<details open>
+<summary>Training and validation curves</summary>
 
-## Dataset
+![Loss, accuracy, and recall for the simple CNN](simpleCNN.png)
+![Loss, accuracy, and recall for the deeper CNN](deeperCNN.png)
+![Loss, accuracy, and recall for the CNN with batch normalization](batchNormCNN.png)
 
-- Images are resized to **256×256**
-- Binary classification: tumor / no tumor
-- Class distribution is checked before training
+</details>
 
----
+## Results
 
-## Models
+The checked-in curves show final validation accuracy of about 90% for the simple CNN, 80% for the deeper CNN, and 61% for the batch-normalized CNN. The last model finished with about 100% validation recall while its validation loss rose. These values are approximate readings from the plots. The script uses the test directory for validation and final evaluation, so the scores do not represent a separate holdout evaluation.
 
-Three CNN architectures are implemented and trained:
+## Tech stack
 
-1. **Simple CNN** – baseline model  
-2. **Deeper CNN** – more convolutional layers and parameters  
-3. **BatchNorm CNN** – uses batch normalization for more stable training  
+Python, TensorFlow/Keras, NumPy, Matplotlib, Seaborn, and scikit-learn.
 
-All models use:
-- Adam optimizer  
-- Binary cross-entropy loss  
-- Metrics: accuracy, recall, precision  
+## Run locally
 
+Create a Python 3.12 environment. Supply the original dataset separately, arranged under `drive/MyDrive/BrainTumorDataset/train/` and `drive/MyDrive/BrainTumorDataset/test/` relative to the repository root. Each split needs one subdirectory per class.
 
-## Training
+```sh
+python -m venv .venv
+. .venv/bin/activate
+python -m pip install tensorflow numpy matplotlib seaborn scikit-learn pillow
+python main.py
+```
 
-- Each model is trained for 20 epochs
-- Learning curves are plotted:
-  - loss
-  - accuracy
-  - recall
-
-Because the dataset is imbalanced, **recall** is treated as the main metric.
-
----
-
-## Libraries
-
-- Python
-- TensorFlow / Keras
-- NumPy
-- Matplotlib
-- Seaborn
-- scikit-learn
+See the [experiment notes](docs/DEVELOPMENT.md) for preprocessing, training, and evaluation details.
